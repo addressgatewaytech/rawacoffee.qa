@@ -1,7 +1,7 @@
 /* ===== RAWA business details — edit here, used on every page ===== */
 const RAWA = {
-  legalName: 'RAWA Coffee Catering',          // as on the Commercial Registration
-  cr: 'To be added',                            // Commercial Registration No.
+  legalName: 'RAWA Speciality Coffee and Beverages Trading WLL',          // as on the Commercial Registration
+  cr: '259964',                            // Commercial Registration No.
   phone: '+974 7034 3033',                      // shown on site
   whatsapp: '97470343033',                      // digits only, with country code
   email: 'Mdanpn@gmail.com',
