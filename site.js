@@ -2,9 +2,9 @@
 const RAWA = {
   legalName: 'RAWA Coffee Catering',          // as on the Commercial Registration
   cr: 'To be added',                            // Commercial Registration No.
-  phone: '+974 0000 0000',                      // shown on site
-  whatsapp: '97400000000',                      // digits only, with country code
-  email: 'info@rawacoffee.qa',
+  phone: '+974 7034 3033',                      // shown on site
+  whatsapp: '97470343033',                      // digits only, with country code
+  email: 'Mdanpn@gmail.com',
   address: 'Doha, State of Qatar',
   hours: 'Bookings: Saturday – Thursday, 9 AM – 9 PM',
   instagram: 'https://instagram.com/',
