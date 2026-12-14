@@ -22,11 +22,13 @@ header.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
 header.top .brand{display:flex;align-items:center;gap:10px;color:var(--brand);text-decoration:none;font:20px Marcellus,serif;letter-spacing:.12em}
 header.top .brand .logo{width:42px;height:40px}
 header.top nav{display:flex;gap:22px;margin-left:auto}
+.themebtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand);cursor:pointer;display:grid;place-items:center;flex:none}
+.themebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 header.top nav a{color:var(--ink);text-decoration:none;font-size:15px}
 header.top nav a:hover{color:var(--brand)}
 .cartbtn{position:relative;min-height:44px;padding:0 16px;font-size:14px}
 .cartbtn b{background:var(--gold);color:#fff;border-radius:99px;padding:0 7px;font-size:12px}
-@media(max-width:860px){header.top nav{display:none}header.top .cartbtn{margin-left:auto}}
+@media(max-width:860px){header.top nav{display:none}header.top .themebtn{margin-left:auto}}
 
 /* footer */
 footer{background:var(--deep);color:#f3e5cf;padding:60px 0 28px;font-size:15px}

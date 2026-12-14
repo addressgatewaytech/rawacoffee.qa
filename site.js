@@ -21,8 +21,18 @@ const RAWA = {
       <a href="${home}#story">Our story</a><a href="${home}#car">Coffee car</a><a href="${home}#shop">Packages</a>
       <a href="${home}#occasions">Occasions</a><a href="${home}#faq">FAQ</a><a href="${home}#contact">Contact</a>
     </nav>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="Switch light or dark mode"></button>
     ${home ? `<a class="btn cartbtn" href="index.html#shop">Book now</a>` : `<button class="btn cartbtn" id="openCart" type="button">Cart <b id="cartCount">0</b></button>`}
   </div>`;
+
+  const root = document.documentElement, tb = document.getElementById('themeBtn');
+  const sun = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+  const moon = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const paint = () => { if (tb) { tb.innerHTML = isDark() ? sun : moon; tb.title = isDark() ? 'Light mode' : 'Dark mode'; } };
+  if (tb) tb.addEventListener('click', () => { const t = isDark() ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('rawaTheme', t) } catch (e) {} paint(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  paint();
 
   const foot = document.querySelector('footer');
   if (foot) foot.innerHTML = `<div class="wrap">
