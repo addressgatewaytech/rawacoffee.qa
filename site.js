@@ -42,7 +42,7 @@ const RAWA = {
       <div><h4>Policies</h4><ul><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation &amp; Refund</a></li><li><a href="delivery.html">Delivery &amp; Service Policy</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><span data-k="phone"></span></li><li><a data-k="email"></a></li><li><span data-k="address"></span></li><li><span data-k="hours"></span></li></ul></div>
     </div>
-    <div class="legal"><span>© ${new Date().getFullYear()} <span data-k="legalName"></span>. All rights reserved.</span><span>CR No. <span data-k="cr"></span> · Prices in Qatari Riyal (QAR)</span></div>
+    <div class="legal"><span>© ${new Date().getFullYear()} <span data-k="legalName"></span>. All rights reserved.</span><span>CR No. <span data-k="cr"></span></span></div>
   </div>`;
 
   const wa = document.createElement('a');

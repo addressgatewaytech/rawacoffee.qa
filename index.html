@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAWA Coffee — Premium mobile coffee catering in Qatar</title>
-<meta name="claude:search" content="Bilingual website and online booking shop for a premium mobile coffee catering brand in Qatar. Visitors read the brand story, browse coffee catering packages with prices, add them to a cart and place a booking. Warm cream and coffee-brown look with Arabic calligraphy logo, plus terms, privacy, refund and delivery policy pages.">
+<meta name="claude:search" content="Bilingual website and online booking shop for a premium mobile coffee catering brand in Qatar. Visitors read the brand story, browse coffee catering packages, add extras to a cart and send a booking enquiry. Warm cream and coffee-brown look with Arabic calligraphy logo, plus terms, privacy, refund and delivery policy pages.">
 <meta name="description" content="RAWA | رَوَى — premium mobile coffee catering in Qatar. Signature coffee car and portable kiosks for weddings, corporate events, birthdays and Ramadan gatherings. Book coffee packages online.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,42 +23,40 @@
 .hero .ar{font-size:clamp(26px,3.4vw,34px);color:var(--gold);margin:0 0 18px}
 .hero p.sub{color:var(--soft);font-size:18px;max-width:58ch;margin:0 auto}
 .hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
-.deco{position:absolute;color:var(--brand);opacity:.5;pointer-events:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.deco.l{left:-10px;top:10px;width:clamp(150px,24vw,300px)}
-.deco.r{right:-6px;bottom:0;width:clamp(150px,24vw,300px)}
-.deco .f{fill:currentColor;fill-opacity:.12}
-.deco .g{fill:var(--gold);fill-opacity:.55;stroke:none}
-@media(max-width:860px){.deco{opacity:.16}.hero{padding-top:44px}}
+.pour{display:block;width:min(560px,92%);height:auto;margin:44px auto 0;color:var(--brand);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pour .f{fill:currentColor;fill-opacity:.1}
+.pour .g{fill:var(--gold);fill-opacity:.7;stroke:none}
+.pour .st{stroke:var(--gold);stroke-width:3}
+@media(max-width:860px){.hero{padding-top:44px}}
 </style>
 <section class="hero">
-  <svg class="deco l" viewBox="0 0 300 400" aria-hidden="true">
-    <defs><g id="lf"><path class="f" d="M0 0C20-24 62-24 84 0C62 24 20 24 0 0Z"/><path d="M4 0H78"/></g></defs>
-    <path d="M10-10C80 80 60 180 140 260S230 360 262 410"/>
-    <use href="#lf" transform="translate(46 50) rotate(-20)"/><use href="#lf" transform="translate(58 96) rotate(150)"/>
-    <use href="#lf" transform="translate(76 160) rotate(10)"/><use href="#lf" transform="translate(110 215) rotate(165)"/>
-    <use href="#lf" transform="translate(150 266) rotate(25)"/><use href="#lf" transform="translate(196 318) rotate(-160)"/>
-    <use href="#lf" transform="translate(232 362) rotate(40)"/>
-    <circle class="g" cx="70" cy="128" r="9"/><circle class="g" cx="86" cy="134" r="9"/><circle cx="78" cy="120" r="9"/>
-    <circle class="g" cx="132" cy="236" r="9"/><circle cx="148" cy="244" r="9"/><circle class="g" cx="140" cy="228" r="8"/>
-    <circle cx="212" cy="338" r="8"/><circle class="g" cx="224" cy="346" r="9"/>
-  </svg>
-  <svg class="deco r" viewBox="0 0 320 320" aria-hidden="true">
-    <path d="M140 92c-14-18 14-30 0-50M172 96c-14-18 14-30 0-50M204 92c-14-18 14-30 0-50"/>
-    <ellipse class="f" cx="172" cy="282" rx="132" ry="22"/>
-    <path class="f" d="M80 138Q86 228 122 250Q172 270 222 250Q258 228 264 138Z"/>
-    <ellipse cx="172" cy="138" rx="92" ry="20"/>
-    <path class="g" d="M172 150c-14-8-24-14-18-22c4-5 12-3 18 4c6-7 14-9 18-4c6 8-4 14-18 22z"/>
-    <path d="M262 156C312 154 312 224 250 214"/>
-    <g transform="translate(40 250) rotate(-25)"><ellipse class="f" rx="16" ry="11"/><path d="M-14 0C-4-6 4 6 14 0"/></g>
-    <g transform="translate(70 290) rotate(15)"><ellipse class="f" rx="16" ry="11"/><path d="M-14 0C-4-6 4 6 14 0"/></g>
-  </svg>
   <div class="wrap">
     <span class="logo" role="img" aria-label="RAWA رَوَى logo"></span>
     <h1>Every sip tells a story.</h1>
     <p class="ar" lang="ar">لكل رشفة حكاية</p>
-    <p class="sub">RAWA is a premium mobile coffee catering brand from Qatar. Our signature Fiat 500 coffee car and portable kiosks bring skilled baristas and freshly prepared specialty coffee to weddings, corporate events and every gathering in between.</p>
+    <p class="sub">RAWA is a premium mobile coffee catering brand from Qatar. Our signature coffee car and portable kiosks bring skilled baristas and freshly prepared specialty coffee to weddings, corporate events and every gathering in between.</p>
     <div class="cta"><a class="btn" href="#shop">View packages &amp; book</a><a class="btn ghost" href="#story">Our story</a></div>
   </div>
+    <svg class="pour" viewBox="0 0 560 210" role="img" aria-label="Line illustration of an Arabic dallah coffee pot pouring coffee into a small cup, framed by coffee branches">
+      <defs><g id="lf"><path class="f" d="M0 0C14-17 44-17 60 0C44 17 14 17 0 0Z"/><path d="M4 0H56"/></g></defs>
+      <path d="M10 160C60 150 90 120 130 112"/><use href="#lf" transform="translate(40 150) rotate(-40)"/><use href="#lf" transform="translate(70 140) rotate(30)"/><use href="#lf" transform="translate(98 124) rotate(-55)"/>
+      <circle class="g" cx="58" cy="166" r="6"/><circle class="g" cx="70" cy="170" r="6"/><circle cx="64" cy="158" r="6"/>
+      <path d="M550 160C500 150 470 120 430 112"/><use href="#lf" transform="translate(520 150) rotate(-140)"/><use href="#lf" transform="translate(490 140) rotate(150)"/><use href="#lf" transform="translate(462 124) rotate(-125)"/>
+      <circle class="g" cx="502" cy="166" r="6"/><circle class="g" cx="490" cy="170" r="6"/><circle cx="496" cy="158" r="6"/>
+      <ellipse cx="300" cy="190" rx="44" ry="7"/>
+      <path class="f" d="M258 190Q248 156 274 136L326 136Q352 156 342 190Z"/>
+      <path class="f" d="M274 136Q288 126 282 108L318 108Q312 126 326 136Z"/>
+      <path class="f" d="M282 108Q270 88 286 72L314 72Q330 88 318 108Z"/>
+      <path class="f" d="M286 72Q300 46 314 72"/><path d="M300 52V42"/><circle class="g" cx="300" cy="38" r="6"/>
+      <path class="f" d="M276 126C244 124 228 98 212 70L222 66C238 92 252 108 280 112"/>
+      <path d="M322 80C366 78 366 156 338 166"/>
+      <path class="st" d="M213 70Q204 108 214 150"/>
+      <path class="f" d="M192 150L200 180Q214 186 228 180L236 150Z"/><ellipse cx="214" cy="150" rx="22" ry="5"/>
+      <path d="M186 132c-8-10 6-16 0-26M242 132c-8-10 6-16 0-26" opacity=".6"/>
+      <g transform="translate(166 186) rotate(-20)"><ellipse class="f" rx="11" ry="7"/><path d="M-9 0C-3-4 3 4 9 0"/></g>
+      <g transform="translate(256 200) rotate(15)"><ellipse class="f" rx="11" ry="7"/><path d="M-9 0C-3-4 3 4 9 0"/></g>
+      <g transform="translate(386 192) rotate(-35)"><ellipse class="f" rx="11" ry="7"/><path d="M-9 0C-3-4 3 4 9 0"/></g>
+    </svg>
 </section>
 
 <style>
@@ -98,48 +96,45 @@
 </style>
 <section class="car" id="car">
   <div class="wrap">
-    <svg viewBox="0 0 660 380" role="img" aria-label="Sketch of the RAWA cream Fiat 500 coffee car with its rear hatch open, showing an espresso machine, syrups and cups, beside a coffee table">
-      <path class="sk" d="M0 40Q170 96 340 52T660 62"/>
-      <g fill="#e2a84f"><circle cx="60" cy="58" r="5"/><circle cx="140" cy="78" r="5"/><circle cx="230" cy="76" r="5"/><circle cx="320" cy="56" r="5"/><circle cx="420" cy="44" r="5"/><circle cx="520" cy="58" r="5"/><circle cx="610" cy="62" r="5"/></g>
-      <g class="sk"><path d="M610 330V170"/><path d="M610 172C580 150 560 156 540 172M610 172C640 146 650 160 660 170M610 172C600 140 584 124 566 120M610 172C622 136 640 126 652 128"/></g>
-      <ellipse cx="360" cy="330" rx="290" ry="12" fill="#000" opacity=".14"/>
-      <g transform="translate(70 34)" stroke="#4a1405" stroke-width="3" stroke-linejoin="round">
-        <path d="M428 100L548 48Q560 44 566 54L572 64Q574 72 566 76L450 122Z" fill="#f7efe1"/>
-        <path d="M440 104L546 58L556 68L452 114Z" fill="#cfdde0" stroke-width="2"/>
-        <path d="M72 268Q62 220 98 204L150 190Q196 184 218 176Q252 108 322 102L425 100Q470 104 492 150Q520 196 524 240Q527 274 514 285L475 285A45 45 0 0 0 385 285L195 285A45 45 0 0 0 105 285L82 285Q70 282 70 268Z" fill="#f7efe1"/>
-        <path d="M432 104Q472 112 492 155Q514 196 519 236L436 236Z" fill="#3a1a0c" stroke-width="2"/>
-        <path d="M438 110Q474 118 490 158Q510 198 514 230" stroke="#f2c46d" stroke-width="4" fill="none"/>
-        <g stroke-width="1.5"><rect x="448" y="202" width="58" height="32" rx="4" fill="#d9d2c5"/><rect x="460" y="214" width="12" height="9" fill="#8f877b"/><rect x="482" y="214" width="12" height="9" fill="#8f877b"/>
-        <rect x="446" y="176" width="7" height="24" rx="2" fill="#e0a95a"/><rect x="456" y="172" width="7" height="28" rx="2" fill="#f0d08a"/><rect x="480" y="168" width="11" height="32" fill="#fff"/><rect x="494" y="176" width="11" height="24" fill="#fff"/></g>
-        <path d="M226 180Q258 120 316 112L338 112L338 180Z" fill="#cfdde0" stroke-width="2"/>
-        <path d="M350 112L414 110Q428 112 430 128L432 180L350 180Z" fill="#cfdde0" stroke-width="2"/>
-        <path d="M338 180L342 272M228 184L230 268" fill="none" stroke-width="2"/>
-        <rect x="316" y="192" width="18" height="4" rx="2" fill="#b9b2a6" stroke-width="1"/>
-        <path d="M100 246H505" fill="none" stroke-width="1.5" opacity=".35"/>
-        <circle cx="92" cy="226" r="13" fill="#fff"/><path d="M76 248Q96 240 116 248" fill="none" stroke="#b9b2a6" stroke-width="3"/>
-        <rect x="506" y="232" width="13" height="22" rx="4" fill="#b8362a" stroke-width="2"/>
-        <path d="M72 264H104M498 272H524" stroke="#b9b2a6" stroke-width="5"/>
-        <path d="M222 178l-12-8" stroke-width="5"/>
-        <text x="390" y="214" text-anchor="middle" font-family="Amiri,serif" font-size="28" fill="#6a1e0a" stroke="none">رَوَى</text>
-        <text x="390" y="231" text-anchor="middle" font-family="Marcellus,serif" font-size="11" letter-spacing="4" fill="#6a1e0a" stroke="none">RAWA</text>
-        <g><circle cx="150" cy="288" r="38" fill="#2b1206"/><circle cx="150" cy="288" r="20" fill="#d9d2c5" stroke-width="2"/><circle cx="150" cy="288" r="6" fill="#8f877b" stroke="none"/>
-        <circle cx="430" cy="288" r="38" fill="#2b1206"/><circle cx="430" cy="288" r="20" fill="#d9d2c5" stroke-width="2"/><circle cx="430" cy="288" r="6" fill="#8f877b" stroke="none"/></g>
+    <svg viewBox="0 0 660 350" role="img" aria-label="Illustration of the RAWA coffee car, a small cream city car with the RAWA logo on its door, beside a coffee table">
+      <path class="sk" d="M0 36Q170 92 340 48T660 58"/>
+      <g fill="#e2a84f"><circle cx="60" cy="54" r="5"/><circle cx="140" cy="74" r="5"/><circle cx="230" cy="72" r="5"/><circle cx="320" cy="52" r="5"/><circle cx="420" cy="40" r="5"/><circle cx="520" cy="54" r="5"/><circle cx="610" cy="58" r="5"/></g>
+      <ellipse cx="370" cy="318" rx="285" ry="12" fill="#000" opacity=".14"/>
+      <g transform="translate(86 44)" stroke="#4a1405" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18 228Q2 196 12 158Q26 112 86 98Q122 90 150 84Q178 48 215 30Q260 10 305 10Q392 10 442 20Q472 26 488 34Q506 50 520 90Q548 112 556 150Q566 192 556 228L541 228A56 56 0 0 0 429 228L151 228A56 56 0 0 0 39 228Z" fill="#f7f1e1"/>
+        <path d="M440 20Q470 22 492 32L494 40Q470 30 444 30Z" fill="#efe6d2" stroke-width="2"/>
+        <path d="M176 92Q206 52 248 36L350 32L352 92Z" fill="#57534b"/>
+        <path d="M364 32L432 34Q464 40 480 68L492 92L366 92Z" fill="#57534b"/>
+        <path d="M214 82Q236 56 262 46" stroke="#ffffff" stroke-width="3" opacity=".25"/>
+        <path d="M150 94Q330 92 500 90" fill="none" stroke-width="2"/>
+        <path d="M168 100L172 200Q176 214 200 214L350 214Q368 212 368 194L366 96" fill="none" stroke-width="2"/>
+        <rect x="320" y="122" width="28" height="6" rx="3" fill="#c9c4b8" stroke-width="1.5"/>
+        <path d="M184 92Q174 96 176 108L194 106Q196 96 188 92Z" fill="#c9c4b8" stroke-width="2"/>
+        <circle cx="28" cy="146" r="9" fill="#fff" stroke-width="2"/>
+        <path d="M14 196Q40 202 64 198" fill="none" stroke="#c9c4b8" stroke-width="4"/>
+        <ellipse cx="548" cy="146" rx="7" ry="18" fill="#c0443a" stroke-width="2"/>
+        <circle cx="506" cy="148" r="12" fill="none" stroke-width="1.5" opacity=".5"/>
+        <path d="M60 228H38M520 228H545" stroke="#c9c4b8" stroke-width="4"/>
+        <image href="assets/logo.png" x="214" y="100" width="112" height="105"/>
+        <g><circle cx="95" cy="228" r="46" fill="#2b1206"/><circle cx="95" cy="228" r="30" fill="#dad5cb" stroke-width="2"/><g stroke="#8f877b" stroke-width="5"><path d="M95 202V214M95 242V254M69 228H81M109 228H121"/></g><circle cx="95" cy="228" r="9" fill="#8f877b" stroke="none"/>
+        <circle cx="485" cy="228" r="46" fill="#2b1206"/><circle cx="485" cy="228" r="30" fill="#dad5cb" stroke-width="2"/><g stroke="#8f877b" stroke-width="5"><path d="M485 202V214M485 242V254M459 228H471M499 228H511"/></g><circle cx="485" cy="228" r="9" fill="#8f877b" stroke="none"/></g>
       </g>
       <g stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round">
-        <path d="M20 268H140M34 268V330M126 268V330" fill="none"/>
-        <path d="M48 238L52 266H74L78 238Z" fill="#6a1e0a"/><path d="M56 228c-6-8 6-12 0-20M68 228c-6-8 6-12 0-20" fill="none" opacity=".6"/>
-        <rect x="92" y="236" width="30" height="32" rx="5" fill="#f7efe1"/><rect x="92" y="230" width="30" height="8" rx="2" fill="#c49a6c"/>
-        <g fill="#6a1e0a" stroke="none"><ellipse cx="101" cy="254" rx="4" ry="3"/><ellipse cx="111" cy="250" rx="4" ry="3"/><ellipse cx="108" cy="260" rx="4" ry="3"/></g>
+        <path d="M8 250H92M20 250V316M80 250V316" fill="none"/>
+        <path d="M22 220L26 248H48L52 220Z" fill="#6a1e0a"/><path d="M30 210c-6-8 6-12 0-20M42 210c-6-8 6-12 0-20" fill="none" opacity=".6"/>
+        <rect x="58" y="218" width="28" height="30" rx="5" fill="#f7efe1"/><rect x="58" y="212" width="28" height="8" rx="2" fill="#c49a6c"/>
+        <g fill="#6a1e0a" stroke="none"><ellipse cx="66" cy="234" rx="4" ry="3"/><ellipse cx="76" cy="230" rx="4" ry="3"/><ellipse cx="74" cy="240" rx="4" ry="3"/></g>
       </g>
     </svg>
     <div>
-      <h2>Our signature Fiat 500 coffee car</h2>
-      <p>Beyond the traditional café. Our classic cream Fiat 500 has been turned into a compact mobile café: lift the rear hatch and you'll find a professional espresso machine, signature syrups and RAWA cups, ready to serve.</p>
+      <h2>Our signature coffee car</h2>
+      <p>Beyond the traditional café. Our signature RAWA coffee car is a compact mobile café, fitted with a professional espresso machine, signature syrups and RAWA cups, ready to serve wherever you gather.</p>
       <p>It brings the charm of a premium café directly to your venue, with skilled baristas preparing every drink fresh in front of your guests. Alongside the car, our portable coffee kiosks bring the same RAWA experience to indoor and outdoor venues across Qatar.</p>
       <ul>
         <li><b>Professional equipment</b>Café-grade espresso on board</li>
         <li><b>Skilled baristas</b>Male and female barista options</li>
         <li><b>Any venue</b>From majlis gatherings to exhibitions</li>
+        <li><b>Personalised drinks &amp; theme</b>Custom drinks, car theme and event branding</li>
       </ul>
     </div>
   </div>
@@ -149,7 +144,7 @@
 .menu{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .menu span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;font-size:15px}
 .pkgs{display:grid;gap:16px;margin-top:36px}
-.prow{display:grid;grid-template-columns:92px minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 24px 18px 18px;transition:transform .2s,box-shadow .2s}
+.prow{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1.1fr) auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 24px 18px 18px;transition:transform .2s,box-shadow .2s}
 .prow:hover{transform:translateY(-2px);box-shadow:0 14px 30px color-mix(in srgb,var(--deep) 14%,transparent)}
 .prow.pop{border:2px solid var(--brand);background:linear-gradient(100deg,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card) 60%)}
 .cups{width:92px;height:92px;border-radius:50%;background:var(--brand);color:var(--bg);display:grid;place-content:center;text-align:center;line-height:1}
@@ -158,22 +153,19 @@
 .pinfo p{margin:0;color:var(--soft);font-size:15px}
 .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:2px}
 .prow.pop .tag{background:var(--brand);color:var(--bg);border-radius:99px;padding:2px 10px}
-.pdel{display:grid;gap:4px;font-size:14px;color:var(--soft)}
-.pdel b{color:var(--ink)}
-.pprice{text-align:right}
-.pprice b{display:block;font:700 28px Lato,sans-serif;white-space:nowrap}
-.pprice small{color:var(--soft);font-size:13px;white-space:nowrap}
-@media(max-width:900px){.prow{grid-template-columns:72px minmax(0,1fr) auto;gap:10px 16px}.cups{width:72px;height:72px}.cups b{font-size:25px}.pdel{grid-column:2/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:4px 16px}.pprice{grid-column:3;grid-row:1}.prow .btn{grid-column:1/-1}}
-@media(max-width:520px){.prow{grid-template-columns:64px minmax(0,1fr)}.cups{width:64px;height:64px}.pprice{grid-column:2;grid-row:2;text-align:left}.pdel{grid-row:3;grid-column:1/-1}}
+.pdel{display:flex;flex-wrap:wrap;gap:8px}
+.pdel span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--soft);background:var(--bg)}
+@media(max-width:900px){.prow{grid-template-columns:72px minmax(0,1fr);gap:12px 16px}.cups{width:72px;height:72px}.cups b{font-size:25px}.pdel{grid-column:1/-1}.prow .btn{grid-column:1/-1}}
+@media(max-width:520px){.prow{grid-template-columns:64px minmax(0,1fr)}.cups{width:64px;height:64px}}
 .note{color:var(--soft);font-size:14px;margin-top:18px}
 </style>
 <section id="shop">
   <div class="wrap">
     <h2>Coffee catering packages</h2>
-    <p class="lede">Transparent pricing with a volume discount and a defined service window. Choose a package, add it to your cart and tell us about your event — we confirm availability and send your payment link.</p>
+    <p class="lede">Choose a package, add the extras you need and send us your enquiry. We confirm availability and reply with a personalised quote for your event.</p>
     <div class="menu" aria-label="What we serve"><span>Specialty coffee</span><span>Classic espresso drinks</span><span>Hot &amp; iced coffees</span><span>Signature flavoured beverages</span><span>Matcha &amp; non-coffee drinks</span><span>Personalised occasion drinks</span></div>
     <div class="pkgs" id="pkgs"></div>
-    <p class="note">All prices in Qatari Riyal (QAR). Additional service hour: QAR 100 per hour, for every package. Delivery fees as shown per package; "Inside Doha" and "Outside Doha" areas are defined in our <a href="delivery.html">Delivery &amp; Service Policy</a>.</p>
+    <p class="note">Delivery is available inside and outside Doha. Extra hours, extra cups, barista preference and personalisation can be added in your cart. See our <a href="delivery.html">Delivery &amp; Service Policy</a>.</p>
   </div>
 </section>
 
@@ -318,6 +310,13 @@ input,select,textarea{width:100%;font:16px Lato,sans-serif;padding:11px 12px;bor
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400!important}
 .chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.grp{margin:18px 0 6px;font:18px Marcellus,serif;color:var(--brand)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label,.adds label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-weight:400;font-size:15px;margin:0;cursor:pointer;min-height:46px}
+.seg input,.adds input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--brand)}
+.seg label:has(input:checked),.adds label:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.adds{display:grid;gap:8px}
+.adds small{display:block;color:var(--soft);font-size:13px}
 .empty{color:var(--soft);padding:30px 0;text-align:center}
 .done{text-align:center;padding:20px 0}
 .done .btn{width:100%;margin-top:10px}
@@ -333,12 +332,18 @@ pre.ord{white-space:pre-wrap;text-align:left;background:var(--card);border:1px s
 <script>
 {
 const PKGS=[
- {id:'mini',name:'Mini Gathering',cups:25,price:900,hours:1,inD:100,outD:200},
- {id:'private',name:'Private Gathering',cups:50,price:1700,hours:2,inD:0,outD:100},
- {id:'special',name:'Special Celebration',cups:100,price:2900,hours:4,inD:0,outD:0,pop:1},
- {id:'grand',name:'Grand Event',cups:200,price:5000,hours:8,inD:0,outD:0}
+ {id:'mini',name:'Mini Gathering',cups:25,hours:1},
+ {id:'private',name:'Private Gathering',cups:50,hours:2},
+ {id:'special',name:'Special Celebration',cups:100,hours:4,pop:1},
+ {id:'grand',name:'Grand Event',cups:200,hours:8}
 ];
-const HOUR=100;
+const ADDONS=[
+ ['kiosk','Additional kiosk counter','Tea and mojito counter with an additional server'],
+ ['sticker','Personalised car sticker','Your names, logo or message on the coffee car'],
+ ['posters','Personalised posters','Welcome boards and event posters'],
+ ['drinks','Custom drinks','A signature drink created for your event'],
+ ['surprise','Surprise deliveries','Coffee surprise delivered to someone special']
+];
 const PERSO=[
  ['Customised coffee car themes','Dress the car to match your wedding, brand or celebration.'],
  ['Stickers, banners & event branding','Personalised cup stickers, banners and logo placement.'],
@@ -352,19 +357,18 @@ const VALUES=[['Quality','A commitment to excellence in every cup.'],['Hospitali
 const FAQ=[
  ['How far in advance should I book?','We recommend booking at least 7 days ahead, and earlier for weddings, weekends and Ramadan. Short-notice requests are accepted when a team is available.'],
  ['What does a "cup" include?','Each cup is one freshly prepared beverage of the guest\'s choice from the event menu — coffee, iced coffee, matcha or a non-coffee option.'],
- ['What if my event runs longer?','Each package includes a set service window. Extra hours are QAR 100 each and can be added to your cart or on the day, subject to team availability.'],
+ ['What if my event runs longer or has more guests?','Add extra service hours or extra cups in your cart, or ask us on the day, subject to team availability.'],
  ['What do you need at the venue?','A level parking or setup area for the coffee car (or indoor space for a kiosk) close to where guests gather. We advise on power and access when we confirm your booking.'],
- ['How do I pay?','After we confirm availability, we send an invoice and a secure payment link. Your booking is reserved once payment is received, as set out in our Terms.'],
+ ['How do I pay?','After your enquiry we send a personalised quote, invoice and secure payment link. Your booking is reserved once payment is received, as set out in our Terms.'],
  ['Can I cancel or change my date?','Yes — see our Cancellation & Refund Policy for timelines and refund amounts.']
 ];
-const qar=n=>'QAR '+n.toLocaleString('en-US');
 const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 $('pkgs').innerHTML=PKGS.map(p=>`<article class="prow${p.pop?' pop':''}">
  <div class="cups"><b>${p.cups}</b><span>cups</span></div>
- <div class="pinfo"><span class="tag">${p.pop?'Most popular':'Up to '+p.cups+' guests'}</span><h3>${p.name}</h3><p>${p.hours} hour${p.hours>1?'s':''} service · QAR ${Math.round(p.price/p.cups)} per cup</p></div>
- <div class="pdel"><span>Inside Doha: <b>${p.inD?qar(p.inD):'Free delivery'}</b></span><span>Outside Doha: <b>${p.outD?qar(p.outD):'Free delivery'}</b></span></div>
- <div class="pprice"><b>${qar(p.price)}</b><small>+ ${qar(HOUR)} per extra hour</small></div>
+ <div class="pinfo"><span class="tag">${p.pop?'Most popular':'Up to '+p.cups+' guests'}</span><h3>${p.name}</h3><p>${p.hours} hour${p.hours>1?'s':''} of barista service included</p></div>
+ <div class="pdel"><span>Freshly prepared drinks</span><span>Skilled barista</span><span>Setup included</span><span>Inside &amp; outside Doha</span></div>
  <button class="btn" type="button" data-add="${p.id}">Add to cart</button></article>`).join('');
 $('perso').innerHTML=PERSO.map(([t,d])=>`<div class="item"><h3>${t}</h3><p>${d}</p></div>`).join('');
 $('occ').innerHTML=OCC.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('');
@@ -372,32 +376,33 @@ $('values').innerHTML=VALUES.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></di
 $('faqs').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 $('waContact').href=`https://wa.me/${RAWA.whatsapp}?text=${encodeURIComponent('Hello RAWA, I have a question about coffee catering.')}`;
 
-let cart={items:{},hours:0,area:'in'};
-try{const s=JSON.parse(localStorage.getItem('rawaCart')||'null');if(s&&s.items)cart=s}catch(e){}
+const blank={items:{},hours:0,cups:0,area:'in',barista:'',addons:[]};
+let cart={...blank};
+try{const s=JSON.parse(localStorage.getItem('rawaCart')||'null');if(s&&s.items)cart={...blank,...s,addons:Array.isArray(s.addons)?s.addons:[]}}catch(e){}
 const save=()=>{try{localStorage.setItem('rawaCart',JSON.stringify(cart))}catch(e){}};
 const count=()=>Object.values(cart.items).reduce((a,b)=>a+b,0);
-function totals(){
- const lines=PKGS.filter(p=>cart.items[p.id]);
- const sub=lines.reduce((a,p)=>a+p.price*cart.items[p.id],0);
- const hrs=cart.hours*HOUR;
- const big=lines.reduce((m,p)=>p.price>(m?m.price:0)?p:m,null);
- const del=big?(cart.area==='in'?big.inD:big.outD):0;
- return {lines,sub,hrs,del,total:sub+hrs+del};
-}
+const lines=()=>PKGS.filter(p=>cart.items[p.id]);
 let view='cart';
+const step=(label,sub,key,val,unit)=>`<div class="line"><div><b>${label}</b><br><small>${sub}</small></div><div class="qty"><button type="button" data-step="${key}" data-d="-1" aria-label="Fewer ${label}">−</button><span>${val}${unit}</span><button type="button" data-step="${key}" data-d="1" aria-label="More ${label}">+</button></div></div>`;
 function render(){
  $('cartCount').textContent=count();
- const t=totals(), b=$('dBody');
+ const b=$('dBody');
  if(view==='done') return;
- if(!t.lines.length){$('dTitle').textContent='Your cart';b.innerHTML='<p class="empty">Your cart is empty.<br>Choose a package to get started.</p><a class="btn" style="width:100%" href="#shop" data-close>Browse packages</a>';return}
- const summary=`<div class="sum"><div><span>Packages</span><span>${qar(t.sub)}</span></div>${t.hrs?`<div><span>Extra hours × ${cart.hours}</span><span>${qar(t.hrs)}</span></div>`:''}<div><span>Delivery (${cart.area==='in'?'inside':'outside'} Doha)</span><span>${t.del?qar(t.del):'Free'}</span></div><div class="tot"><span>Total</span><span>${qar(t.total)}</span></div></div>`;
+ if(!lines().length){$('dTitle').textContent='Your cart';b.innerHTML='<p class="empty">Your cart is empty.<br>Choose a package to get started.</p><a class="btn" style="width:100%" href="#shop" data-close>Browse packages</a>';return}
  if(view==='cart'){
   $('dTitle').textContent='Your cart';
-  b.innerHTML=t.lines.map(p=>`<div class="line"><div><b>${p.name}</b><br><small>${p.cups} cups · ${p.hours} hr service · ${qar(p.price)}</small></div><div class="qty"><button type="button" data-dec="${p.id}" aria-label="Remove one">−</button><span>${cart.items[p.id]}</span><button type="button" data-inc="${p.id}" aria-label="Add one">+</button></div></div>`).join('')+
-  `<div class="line"><div><b>Extra service hours</b><br><small>${qar(HOUR)} per hour</small></div><div class="qty"><button type="button" data-hr="-1" aria-label="Fewer hours">−</button><span>${cart.hours}</span><button type="button" data-hr="1" aria-label="More hours">+</button></div></div>
-  <label for="area" style="display:block;font-weight:700;font-size:14px;margin:14px 0 4px">Event location</label>
-  <select id="area"><option value="in"${cart.area==='in'?' selected':''}>Inside Doha</option><option value="out"${cart.area==='out'?' selected':''}>Outside Doha</option></select>`+summary+
-  `<button class="btn" type="button" style="width:100%" id="toCheckout">Continue to event details</button>`;
+  b.innerHTML=lines().map(p=>`<div class="line"><div><b>${p.name}</b><br><small>${p.cups} cups · ${p.hours} hr service</small></div><div class="qty"><button type="button" data-dec="${p.id}" aria-label="Remove one">−</button><span>${cart.items[p.id]}</span><button type="button" data-inc="${p.id}" aria-label="Add one">+</button></div></div>`).join('')+
+  `<p class="grp">Extras</p>`+
+  step('Additional hours','Extend the service window','hours',cart.hours,' hr')+
+  step('Additional cups','Added in sets of 25','cups',cart.cups,'')+
+  `<p class="grp">Delivery</p><div class="seg" role="radiogroup" aria-label="Delivery area">
+   <label><input type="radio" name="area" value="in"${cart.area==='in'?' checked':''}>Inside Doha</label>
+   <label><input type="radio" name="area" value="out"${cart.area==='out'?' checked':''}>Outside Doha</label></div>
+  <p class="grp">Barista preference</p><div class="seg" role="radiogroup" aria-label="Barista preference">
+   <label><input type="radio" name="barista" value="Male"${cart.barista==='Male'?' checked':''}>Male barista</label>
+   <label><input type="radio" name="barista" value="Female"${cart.barista==='Female'?' checked':''}>Female barista</label></div>
+  <p class="grp">Add-ons &amp; personalisation</p><div class="adds">${ADDONS.map(([k,t,d])=>`<label><input type="checkbox" name="addon" value="${k}"${cart.addons.includes(k)?' checked':''}><span>${t}<small>${d}</small></span></label>`).join('')}</div>
+  <button class="btn" type="button" style="width:100%;margin-top:20px" id="toCheckout">Continue to event details</button>`;
  } else {
   $('dTitle').textContent='Event details';
   b.innerHTML=`<form id="co" novalidate>
@@ -408,62 +413,65 @@ function render(){
    <div><label for="f-time">Start time</label><input id="f-time" name="time" type="time" required></div></div>
    <label for="f-occ">Occasion</label><select id="f-occ" name="occasion">${OCC.map(o=>`<option>${o[0]}</option>`).join('')}<option>Other</option></select>
    <label for="f-venue">Venue / area &amp; address</label><input id="f-venue" name="venue" required placeholder="e.g. The Pearl, Doha">
-   <div class="row2"><div><label for="f-guests">Guests (approx.)</label><input id="f-guests" name="guests" type="number" min="1" inputmode="numeric"></div>
-   <div><label for="f-bar">Barista preference</label><select id="f-bar" name="barista"><option>No preference</option><option>Male barista</option><option>Female barista</option></select></div></div>
-   <label for="f-notes">Personalisation &amp; notes</label><textarea id="f-notes" name="notes" rows="3" placeholder="Theme, stickers, custom drinks, surprises…"></textarea>
-   ${summary}
-   <label class="chk"><input type="checkbox" id="f-ok" required> I agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Cancellation &amp; Refund Policy</a>.</label>
+   <label for="f-guests">Guests (approx.)</label><input id="f-guests" name="guests" type="number" min="1" inputmode="numeric">
+   <label for="f-notes">Theme, custom drink ideas &amp; notes</label><textarea id="f-notes" name="notes" rows="3" placeholder="Colours, names for stickers, drink ideas, surprise details…"></textarea>
+   <label class="chk" style="margin-top:16px"><input type="checkbox" id="f-ok" required> I agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Cancellation &amp; Refund Policy</a>.</label>
    <p id="err" role="alert" style="color:#b3261e;font-size:14px;margin:8px 0 0"></p>
-   <div class="row2" style="margin-top:14px"><button class="btn ghost" type="button" id="back">Back</button><button class="btn" type="submit">Place booking request</button></div>
+   <div class="row2" style="margin-top:14px"><button class="btn ghost" type="button" id="back">Back</button><button class="btn" type="submit">Send enquiry</button></div>
   </form>`;
   const d=new Date();d.setDate(d.getDate()+1);
   $('f-date').min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  }
 }
-function open(){ $('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');render() }
-function close(){ $('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');if(view==='done'){view='cart';render()} }
+function openCart(){ $('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');render() }
+function closeCart(){ $('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');if(view==='done'){view='cart';render()} }
 
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-add]');
- if(a){cart.items[a.dataset.add]=(cart.items[a.dataset.add]||0)+1;save();view='cart';open();return}
- if(e.target.closest('#openCart')){open();return}
- if(e.target.closest('#closeCart')||e.target.id==='scrim'||e.target.closest('[data-close]')){close();return}
+ if(a){cart.items[a.dataset.add]=(cart.items[a.dataset.add]||0)+1;save();view='cart';openCart();return}
+ if(e.target.closest('#openCart')){openCart();return}
+ if(e.target.closest('#closeCart')||e.target.id==='scrim'||e.target.closest('[data-close]')){closeCart();return}
  const i=e.target.closest('[data-inc]');if(i){cart.items[i.dataset.inc]++;save();render();return}
  const dd=e.target.closest('[data-dec]');if(dd){const k=dd.dataset.dec;if(--cart.items[k]<=0)delete cart.items[k];save();render();return}
- const h=e.target.closest('[data-hr]');if(h){cart.hours=Math.max(0,cart.hours+ +h.dataset.hr);save();render();return}
- if(e.target.id==='toCheckout'){view='form';render();return}
+ const st=e.target.closest('[data-step]');if(st){const k=st.dataset.step,n=k==='cups'?25:1;cart[k]=Math.max(0,cart[k]+n*(+st.dataset.d));save();render();return}
+ if(e.target.id==='toCheckout'){
+  if(!cart.barista){const g=document.querySelector('[aria-label="Barista preference"]');g.scrollIntoView({block:'center'});g.style.outline='2px solid #b3261e';g.style.borderRadius='12px';return}
+  view='form';render();return}
  if(e.target.id==='back'){view='cart';render();return}
 });
-document.addEventListener('change',e=>{if(e.target.id==='area'){cart.area=e.target.value;save();render()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='area'){cart.area=t.value;save()}
+ else if(t.name==='barista'){cart.barista=t.value;save();t.closest('.seg').style.outline=''}
+ else if(t.name==='addon'){cart.addons=[...document.querySelectorAll('input[name=addon]:checked')].map(x=>x.value);save()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 document.addEventListener('submit',e=>{
  if(e.target.id!=='co')return;
  e.preventDefault();
  const f=e.target;
  if(!f.checkValidity()){ $('err').textContent='Please fill in all required fields and accept the Terms.';f.reportValidity&&f.reportValidity();return }
  const v=Object.fromEntries(new FormData(f));
- const t=totals();
  const ref='RW-'+Date.now().toString(36).toUpperCase().slice(-6);
- const msg=[`New booking request ${ref} — rawacoffee.qa`,'',
-  ...t.lines.map(p=>`• ${p.name} (${p.cups} cups, ${p.hours} hr) × ${cart.items[p.id]} — ${qar(p.price*cart.items[p.id])}`),
-  cart.hours?`• Extra service hours × ${cart.hours} — ${qar(t.hrs)}`:'',
-  `• Delivery (${cart.area==='in'?'inside':'outside'} Doha) — ${t.del?qar(t.del):'Free'}`,
-  `Total: ${qar(t.total)}`,'',
+ const adds=ADDONS.filter(x=>cart.addons.includes(x[0])).map(x=>'  - '+x[1]);
+ const msg=[`New enquiry ${ref} — rawacoffee.qa`,'',
+  'Packages:',...lines().map(p=>`  - ${p.name} (${p.cups} cups, ${p.hours} hr) × ${cart.items[p.id]}`),
+  cart.hours?`Additional hours: ${cart.hours}`:'',cart.cups?`Additional cups: ${cart.cups}`:'',
+  `Delivery: ${cart.area==='in'?'Inside':'Outside'} Doha`,`Barista: ${cart.barista}`,
+  adds.length?'Add-ons:':'',...adds,'',
   `Name: ${v.name}`,`Mobile: ${v.phone}`,`Email: ${v.email}`,`Date: ${v.date} at ${v.time}`,`Occasion: ${v.occasion}`,`Venue: ${v.venue}`,
-  `Guests: ${v.guests||'-'}`,`Barista: ${v.barista}`,`Notes: ${v.notes||'-'}`].filter(Boolean).join('\n');
+  `Guests: ${v.guests||'-'}`,`Notes: ${v.notes||'-'}`].filter(x=>x!=='').join('\n');
  view='done';
  $('dTitle').textContent='Almost done';
- const b=$('dBody');
- b.innerHTML=`<div class="done"><h3>Thank you, <span id="dn"></span></h3><p>Your booking reference is <b>${ref}</b>. Send your request to us below — we'll confirm availability and share your invoice and payment link.</p>
+ $('dBody').innerHTML=`<div class="done"><h3>Thank you, ${esc(v.name.split(' ')[0])}</h3><p>Your enquiry reference is <b>${ref}</b>. Send it to us below and we'll reply with availability and a personalised quote.</p>
   <pre class="ord" id="ordText"></pre>
-  <a class="btn" id="sendWa" href="#">Send booking on WhatsApp</a>
+  <a class="btn" id="sendWa" href="#">Send enquiry on WhatsApp</a>
   <a class="btn ghost" id="sendMail" href="#">Send by email instead</a>
-  <p class="note">Or call us on <span>${RAWA.phone}</span>.</p></div>`;
- $('dn').textContent=v.name.split(' ')[0];
+  <p class="note">Or call us on ${esc(RAWA.phone)}.</p></div>`;
  $('ordText').textContent=msg;
  $('sendWa').href=`https://wa.me/${RAWA.whatsapp}?text=${encodeURIComponent(msg)}`;
- $('sendMail').href=`mailto:${RAWA.email}?subject=${encodeURIComponent('Booking request '+ref)}&body=${encodeURIComponent(msg)}`;
- cart={items:{},hours:0,area:cart.area};save();$('cartCount').textContent='0';
+ $('sendMail').href=`mailto:${RAWA.email}?subject=${encodeURIComponent('Coffee catering enquiry '+ref)}&body=${encodeURIComponent(msg)}`;
+ cart={...blank,area:cart.area};save();$('cartCount').textContent='0';
 });
 render();
 }
