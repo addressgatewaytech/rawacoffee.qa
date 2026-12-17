@@ -34,6 +34,8 @@ html[lang=ar] .hero .sub2{font-family:Marcellus,serif;direction:ltr}
 @keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
 .flow{stroke-dasharray:6 10;animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-32}}
+.drip{animation:drip 1.4s ease-in infinite}
+@keyframes drip{0%{opacity:0;transform:translateY(-14px)}30%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
 .hero .ill{display:block;width:min(560px,92%);height:auto;margin:40px auto 0;animation:rise 1.2s .7s ease both}
 </style>
 <section class="hero">
@@ -47,25 +49,32 @@ html[lang=ar] .hero .sub2{font-family:Marcellus,serif;direction:ltr}
     <p class="sub" data-l="ar">من التجمعات الصغيرة وحفلات الزفاف الأنيقة إلى فعاليات الشركات والاحتفالات الكبرى، تصنع رَوَى تجارب قهوة لا تُنسى تجمع بين المذاق الاستثنائي والتقديم الراقي والضيافة الأصيلة.</p>
     <div class="cta"><a class="btn" href="#shop"><span data-l="en">View packages &amp; book</span><span data-l="ar">تصفّح الباقات واحجز</span></a><a class="btn ghost" href="#story"><span data-l="en">Our story</span><span data-l="ar">قصتنا</span></a></div>
   </div>
-  <svg class="ill" viewBox="0 0 560 210" role="img" aria-label="Arabic dallah coffee pot pouring coffee into a small cup, framed by coffee branches">
+  <svg class="ill" viewBox="0 0 560 220" role="img" aria-label="A gooseneck kettle pouring water into a pour-over coffee dripper on a glass server, framed by coffee branches">
     <defs><g id="lf"><path class="f" d="M0 0C14-17 44-17 60 0C44 17 14 17 0 0Z"/><path d="M4 0H56"/></g></defs>
-    <path d="M10 160C60 150 90 120 130 112"/><use href="#lf" transform="translate(40 150) rotate(-40)"/><use href="#lf" transform="translate(70 140) rotate(30)"/><use href="#lf" transform="translate(98 124) rotate(-55)"/>
-    <circle class="g" cx="58" cy="166" r="6"/><circle class="g" cx="70" cy="170" r="6"/><circle cx="64" cy="158" r="6"/>
-    <path d="M550 160C500 150 470 120 430 112"/><use href="#lf" transform="translate(520 150) rotate(-140)"/><use href="#lf" transform="translate(490 140) rotate(150)"/><use href="#lf" transform="translate(462 124) rotate(-125)"/>
-    <circle class="g" cx="502" cy="166" r="6"/><circle class="g" cx="490" cy="170" r="6"/><circle cx="496" cy="158" r="6"/>
-    <ellipse cx="300" cy="190" rx="44" ry="7"/>
-    <path class="f" d="M258 190Q248 156 274 136L326 136Q352 156 342 190Z"/>
-    <path class="f" d="M274 136Q288 126 282 108L318 108Q312 126 326 136Z"/>
-    <path class="f" d="M282 108Q270 88 286 72L314 72Q330 88 318 108Z"/>
-    <path class="f" d="M286 72Q300 46 314 72"/><path d="M300 52V42"/><circle class="g" cx="300" cy="38" r="6"/>
-    <path class="f" d="M276 126C244 124 228 98 212 70L222 66C238 92 252 108 280 112"/>
-    <path d="M322 80C366 78 366 156 338 166"/>
-    <path class="st flow" d="M213 70Q204 108 214 150"/>
-    <path class="f" d="M192 150L200 180Q214 186 228 180L236 150Z"/><ellipse cx="214" cy="150" rx="22" ry="5"/>
-    <path class="steam" d="M186 132c-8-10 6-16 0-26" opacity=".6"/><path class="steam" d="M242 132c-8-10 6-16 0-26" opacity=".6"/>
-    <g transform="translate(166 186) rotate(-20)"><ellipse class="f" rx="11" ry="7"/><path d="M-9 0C-3-4 3 4 9 0"/></g>
-    <g transform="translate(256 200) rotate(15)"><ellipse class="f" rx="11" ry="7"/><path d="M-9 0C-3-4 3 4 9 0"/></g>
-    <g transform="translate(386 192) rotate(-35)"><ellipse class="f" rx="11" ry="7"/><path d="M-9 0C-3-4 3 4 9 0"/></g>
+    <path d="M10 170C60 160 90 130 130 122"/><use href="#lf" transform="translate(40 160) rotate(-40)"/><use href="#lf" transform="translate(70 150) rotate(30)"/><use href="#lf" transform="translate(98 134) rotate(-55)"/>
+    <circle class="g" cx="58" cy="176" r="6"/><circle class="g" cx="70" cy="180" r="6"/><circle cx="64" cy="168" r="6"/>
+    <path d="M550 170C510 162 490 140 470 130"/><use href="#lf" transform="translate(520 160) rotate(-140)"/><use href="#lf" transform="translate(494 148) rotate(150)"/>
+    <circle class="g" cx="502" cy="176" r="6"/><circle class="g" cx="490" cy="180" r="6"/><circle cx="496" cy="168" r="6"/>
+    <ellipse cx="270" cy="206" rx="64" ry="7"/>
+    <path class="f" d="M232 204Q224 170 240 150L300 150Q316 170 308 204Z"/>
+    <path d="M232 192Q270 200 308 192" opacity=".5"/>
+    <path class="g" d="M236 190Q270 198 304 190L306 202Q270 210 234 202Z" style="fill-opacity:.45"/>
+    <path d="M306 160C332 160 334 194 310 196"/>
+    <ellipse cx="270" cy="148" rx="44" ry="6"/>
+    <path class="f" d="M226 100L314 100L290 142L250 142Z"/>
+    <ellipse cx="270" cy="100" rx="44" ry="7"/>
+    <path d="M244 112L256 138M262 108L266 140M282 108L276 140M298 112L286 138" opacity=".45"/>
+    <path d="M232 96l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6" opacity=".6"/>
+    <g class="drip"><circle class="g" cx="270" cy="160" r="2.6"/></g>
+    <path class="st flow" d="M332 66Q296 70 276 96"/>
+    <path class="f" d="M356 128L366 78Q370 64 386 64L426 64Q442 64 446 78L456 128Z"/>
+    <path d="M376 64Q406 52 436 64"/><circle class="g" cx="406" cy="52" r="5"/>
+    <path d="M448 80C480 82 484 120 454 124"/>
+    <path class="f" d="M362 114C344 112 342 76 330 64L336 60C350 74 352 102 368 102"/>
+    <ellipse cx="406" cy="130" rx="54" ry="6"/>
+    <path class="steam" d="M232 60c-6-8 6-12 0-20" opacity=".6"/><path class="steam" d="M208 70c-6-8 6-12 0-20" opacity=".6"/>
+    <g transform="translate(170 200) rotate(-20)"><ellipse class="f" rx="11" ry="7"/><path d="M-9 0C-3-4 3 4 9 0"/></g>
+    <g transform="translate(360 206) rotate(15)"><ellipse class="f" rx="11" ry="7"/><path d="M-9 0C-3-4 3 4 9 0"/></g>
   </svg>
 </section>
 
@@ -190,14 +199,15 @@ html[lang=ar] .car li b{font:700 20px Amiri,serif}
 <style>
 .pour .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 #pourArt{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;cursor:pointer;touch-action:manipulation}
-.pot{transform-box:fill-box;transform-origin:20% 95%;transition:transform .9s cubic-bezier(.3,0,.2,1)}
-.pouring .pot{transform:translate(-26px,-18px) rotate(-40deg)}
+.pot{transform-box:fill-box;transform-origin:30% 100%;transition:transform .9s cubic-bezier(.3,0,.2,1)}
+.pouring .pot{transform:translate(-40px,-8px) rotate(-50deg)}
 #stream{stroke:var(--gold);stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset .5s ease-in}
 .streaming #stream{stroke-dashoffset:0}
 .done #stream{opacity:0;transition:opacity .3s}
-.logoL{opacity:0;transition:opacity .8s}.filled .logoL{opacity:1}.filled .logoD{opacity:0;transition:opacity .8s}
-#fill{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1.8s ease-out}
-.filled #fill{transform:scaleY(1)}
+#crema{transform-box:fill-box;transform-origin:center;transform:scale(.2);opacity:0;transition:transform 1.6s ease-out,opacity .6s}
+.filled #crema{transform:none;opacity:1}
+#art{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .8s,transform .8s}
+.done #art{opacity:1;transform:none}
 .cupsteam{opacity:0;transition:opacity .6s}
 .done .cupsteam{opacity:1}
 .shakehint{animation:wob 2.2s ease-in-out infinite;display:inline-block}
@@ -211,7 +221,7 @@ html[lang=ar] .pourmsg{font:700 22px Amiri,serif}
   <div class="wrap">
     <div>
       <h2><svg class="shakehint" aria-hidden="true" viewBox="0 0 24 24" width="34" height="34" style="vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2M3.5 8v8M20.5 8v8"/></svg> <span data-l="en">Shake to pour</span><span data-l="ar">هزّ واسكب</span></h2>
-      <p class="lede"><span data-l="en">Give your phone a gentle shake and watch your RAWA coffee pour. On a computer, just tap the pot.</span><span data-l="ar">هزّ هاتفك برفق وشاهد قهوة رَوَى تُسكب في الكوب. على الكمبيوتر، اضغط على الدلّة.</span></p>
+      <p class="lede"><span data-l="en">Give your phone a gentle shake and watch a fresh RAWA latte pour, finished with latte art. On a computer, just tap the cup.</span><span data-l="ar">هزّ هاتفك برفق وشاهد لاتيه رَوَى يُسكب طازجاً مع رسمة لاتيه. على الكمبيوتر، اضغط على الكوب.</span></p>
       <p class="pourmsg" id="pourMsg" aria-live="polite"></p>
       <div class="pbtns">
         <button class="btn" type="button" id="pourBtn"><span data-l="en">Pour coffee</span><span data-l="ar">اسكب القهوة</span></button>
@@ -219,26 +229,27 @@ html[lang=ar] .pourmsg{font:700 22px Amiri,serif}
         <a class="btn ghost" href="#shop" id="pourBook" hidden><span data-l="en">Book RAWA</span><span data-l="ar">احجز رَوَى</span></a>
       </div>
     </div>
-    <svg id="pourArt" class="ill" viewBox="0 0 420 340" role="img" aria-label="A dallah coffee pot that pours coffee into a RAWA cup">
-      <defs><clipPath id="cupClip"><path d="M150 196L270 196L256 300Q210 312 164 300Z"/></clipPath></defs>
-      <ellipse cx="210" cy="312" rx="90" ry="10" class="f"/>
-      <rect id="fill" x="140" y="210" width="140" height="100" fill="#6a1e0a" stroke="none" clip-path="url(#cupClip)"/>
-      <path d="M150 196L270 196L256 300Q210 312 164 300Z" fill="#fffaf2" fill-opacity=".001"/>
-      <path d="M150 196L270 196L256 300Q210 312 164 300Z"/>
-      <ellipse cx="210" cy="196" rx="60" ry="9"/>
-      <image class="logoD" href="assets/logo.png" x="184" y="238" width="52" height="49"/><image class="logoL" href="assets/logo-light.png" x="184" y="238" width="52" height="49"/>
-      <g class="cupsteam"><path class="steam" d="M188 176c-8-10 6-16 0-28"/><path class="steam" d="M210 172c-8-10 6-16 0-28"/><path class="steam" d="M232 176c-8-10 6-16 0-28"/></g>
+    <svg id="pourArt" class="ill" viewBox="0 0 420 340" role="img" aria-label="A milk pitcher that pours a latte into a RAWA cup with the logo in the centre">
+      <ellipse cx="200" cy="300" rx="132" ry="16" class="f"/>
+      <path d="M296 206C340 204 340 256 288 254"/>
+      <path d="M110 196Q114 286 200 292Q286 286 290 196Z" fill="#fffaf2"/>
+      <path d="M110 196Q114 286 200 292Q286 286 290 196Z"/>
+      <path d="M126 262Q200 300 274 262" opacity=".25"/>
+      <image class="cuplogo" href="assets/logo.png" x="164" y="214" width="72" height="68"/>
+      <ellipse cx="200" cy="196" rx="90" ry="15" fill="#f3e9da"/>
+      <ellipse id="crema" cx="200" cy="198" rx="80" ry="11" fill="#9a5a2e" stroke="none"/>
+      <g id="art" stroke="none" fill="#fbf1e2"><path d="M200 207C170 204 160 196 170 191C178 187 192 189 200 196C208 189 222 187 230 191C240 196 230 204 200 207Z"/><path d="M186 198Q200 202 214 198M190 194Q200 197 210 194" fill="none" stroke="#9a5a2e" stroke-width="1.5" opacity=".6"/><path d="M200 207V188" stroke="#fbf1e2" stroke-width="2"/></g>
+      <ellipse cx="200" cy="196" rx="90" ry="15"/>
+      <g class="cupsteam"><path class="steam" d="M176 174c-8-10 6-16 0-28"/><path class="steam" d="M200 168c-8-10 6-16 0-28"/><path class="steam" d="M224 174c-8-10 6-16 0-28"/></g>
       <path id="stream" d="M0 0"/>
-      <g transform="translate(70 -10)">
+      <g transform="translate(0 -4)">
         <g class="pot" id="pot">
-          <ellipse cx="300" cy="190" rx="44" ry="7"/>
-          <path class="f" d="M258 190Q248 156 274 136L326 136Q352 156 342 190Z"/>
-          <path class="f" d="M274 136Q288 126 282 108L318 108Q312 126 326 136Z"/>
-          <path class="f" d="M282 108Q270 88 286 72L314 72Q330 88 318 108Z"/>
-          <path class="f" d="M286 72Q300 46 314 72"/><path d="M300 52V42"/><circle class="g" cx="300" cy="38" r="6"/>
-          <path class="f" d="M276 126C244 124 228 98 212 70L222 66C238 92 252 108 280 112"/>
-          <path d="M322 80C366 78 366 156 338 166"/>
-          <circle id="tip" cx="214" cy="70" r="1" stroke="none"/>
+          <path d="M300 54L360 54L372 140Q330 152 288 140Z" fill="#dfe3e6" stroke-width="2.4"/>
+          <path d="M300 54L278 42Q290 50 296 66" fill="#dfe3e6"/>
+          <path d="M296 74L366 74" opacity=".35"/>
+          <path d="M360 66C396 70 398 122 368 126"/>
+          <path d="M306 120L360 120" opacity=".25"/>
+          <circle id="tip" cx="279" cy="43" r="1" stroke="none"/>
         </g>
       </g>
     </svg>
@@ -540,6 +551,7 @@ html[lang=ar] .grp{font:700 18px Amiri,serif}
 .seg.need{outline:2px solid #b3261e;outline-offset:4px;border-radius:12px}
 .adds{display:grid;gap:8px}
 .adds small{display:block;color:var(--soft);font-size:13px}
+.opt{color:var(--soft);font-size:13px;font-weight:400}
 .empty{color:var(--soft);padding:30px 0;text-align:center}
 .done{text-align:center;padding:20px 0}
 .done .btn{width:100%;margin-top:10px}

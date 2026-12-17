@@ -114,7 +114,7 @@ function pour() {
   setTimeout(() => {
     const tip = $('tip'), m = art.getScreenCTM().inverse(), r = tip.getBoundingClientRect();
     const p = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(m);
-    $('stream').setAttribute('d', `M${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${(p.x - 10).toFixed(1)} ${((p.y + 220) / 2).toFixed(1)} 212 214`);
+    $('stream').setAttribute('d', `M${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${(p.x - 10).toFixed(1)} ${((p.y + 220) / 2).toFixed(1)} 200 198`);
     art.classList.add('streaming');
     setTimeout(() => art.classList.add('filled'), 350);
     setTimeout(() => { art.classList.remove('streaming', 'pouring'); }, 2100);
@@ -150,11 +150,12 @@ if (typeof DeviceMotionEvent !== 'undefined' && matchMedia('(pointer:coarse)').m
 
 /* ---------- cart / enquiry ---------- */
 const ITEMS = [...PKGS.map(p => ({ ...p, kind: 'pkg' })), ...PLANS.map(p => ({ ...p, kind: 'plan' }))];
-const blank = { items: {}, hours: 0, cups: 0, area: 'in', barista: '', addons: [] };
+const blank = { items: {}, hours: 0, cups: 0, area: 'in', barista: 'Any', addons: [] };
 let cart = { ...blank };
 try { const s = JSON.parse(localStorage.getItem('rawaCart') || 'null'); if (s && s.items) cart = { ...blank, ...s, addons: Array.isArray(s.addons) ? s.addons : [] }; } catch (e) {}
 const okIds = new Set(ITEMS.map(i => i.id)); for (const k in cart.items) if (!okIds.has(k)) delete cart.items[k];
 if (cart.cups % 5) cart.cups = 0;
+if (!['Any', 'Male', 'Female'].includes(cart.barista)) cart.barista = 'Any';
 const save = () => { try { localStorage.setItem('rawaCart', JSON.stringify(cart)); } catch (e) {} };
 const count = () => Object.values(cart.items).reduce((a, b) => a + b, 0);
 const lines = () => ITEMS.filter(i => cart.items[i.id]);
@@ -179,23 +180,24 @@ function render() {
       stepper('Additional hours', 'ساعات إضافية', 'Extend the service window', 'تمديد وقت الخدمة', 'hours', cart.hours, T(' hr', ' س')) +
       stepper('Additional cups', 'أكواب إضافية', 'Minimum 5 cups, added in sets of 5', '5 أكواب كحد أدنى، تُضاف كل 5 أكواب', 'cups', cart.cups, '') +
       `<p class="grp">${L('Delivery', 'التوصيل')}</p><div class="seg" role="radiogroup">${radio('area', 'in', 'Inside Doha', 'داخل الدوحة')}${radio('area', 'out', 'Outside Doha', 'خارج الدوحة')}</div>
-      <p class="grp">${L('Barista preference', 'تفضيل الباريستا')}</p><div class="seg" role="radiogroup" id="baristaSeg">${radio('barista', 'Male', 'Male barista', 'باريستا رجل')}${radio('barista', 'Female', 'Female barista', 'باريستا امرأة')}${radio('barista', 'Either', 'OK with both', 'لا مانع من كليهما')}</div>
+      <p class="grp">${L('Barista preference', 'تفضيل الباريستا')}</p><div class="seg" role="radiogroup" id="baristaSeg">${radio('barista', 'Any', 'Any available barista', 'أي باريستا متاح')}${radio('barista', 'Male', 'Male barista', 'باريستا رجل')}${radio('barista', 'Female', 'Female barista', 'باريستا امرأة')}</div>
       <p class="grp">${L('Add-ons &amp; personalisation', 'الإضافات والتخصيص')}</p><div class="adds">${ADDONS.map(([k, a, b2, c, d]) => `<label><input type="checkbox" name="addon" value="${k}"${cart.addons.includes(k) ? ' checked' : ''}><span>${L(a, b2)}<small>${L(c, d)}</small></span></label>`).join('')}</div>
       <button class="btn" type="button" style="width:100%;margin-top:20px" id="toCheckout">${L('Continue to event details', 'المتابعة إلى تفاصيل المناسبة')}</button>`;
   } else {
     const keep = {}; const old = $('co'); if (old) new FormData(old).forEach((v, k) => keep[k] = v);
     $('dTitle').innerHTML = L('Event details', 'تفاصيل المناسبة');
     b.innerHTML = `<form id="co" novalidate>
-      <label for="f-name">${L('Full name', 'الاسم الكامل')}</label><input id="f-name" name="name" required autocomplete="name">
-      <div class="row2"><div><label for="f-phone">${L('Mobile (WhatsApp)', 'الجوال (واتساب)')}</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+974" dir="ltr"></div>
-      <div><label for="f-email">${L('Email', 'البريد الإلكتروني')}</label><input id="f-email" name="email" type="email" required autocomplete="email" dir="ltr"></div></div>
-      <div class="row2"><div><label for="f-date">${L('Event / start date', 'تاريخ المناسبة / البدء')}</label><input id="f-date" name="date" type="date" required></div>
-      <div><label for="f-time">${L('Start time', 'وقت البدء')}</label><input id="f-time" name="time" type="time" required></div></div>
+      <p class="opt" style="margin:0 0 4px">${L('Only your name and mobile are required. Add more details if you have them.', 'الاسم ورقم الجوال فقط مطلوبان. أضف تفاصيل أكثر إن توفرت.')}</p>
+      <label for="f-name">${L('Full name', 'الاسم الكامل')} *</label><input id="f-name" name="name" required autocomplete="name">
+      <div class="row2"><div><label for="f-phone">${L('Mobile (WhatsApp)', 'الجوال (واتساب)')} *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+974" dir="ltr"></div>
+      <div><label for="f-email">${L('Email', 'البريد الإلكتروني')} <small class="opt">${L('(optional)', '(اختياري)')}</small></label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div></div>
+      <div class="row2"><div><label for="f-date">${L('Event / start date', 'تاريخ المناسبة / البدء')}</label><input id="f-date" name="date" type="date"></div>
+      <div><label for="f-time">${L('Start time', 'وقت البدء')}</label><input id="f-time" name="time" type="time"></div></div>
       <label for="f-occ">${L('Occasion', 'المناسبة')}</label><select id="f-occ" name="occasion">${OCC.map(o => `<option value="${esc(o[0])}">${esc(T(o[0], o[1]))}</option>`).join('')}<option value="Coffee plan">${T('Coffee plan', 'خطة قهوة')}</option><option value="Other">${T('Other', 'أخرى')}</option></select>
-      <label for="f-venue">${L('Venue / area &amp; address', 'الموقع / المنطقة والعنوان')}</label><input id="f-venue" name="venue" required placeholder="${T('e.g. The Pearl, Doha', 'مثال: اللؤلؤة، الدوحة')}">
+      <label for="f-venue">${L('Venue / area &amp; address', 'الموقع / المنطقة والعنوان')}</label><input id="f-venue" name="venue" placeholder="${T('e.g. The Pearl, Doha', 'مثال: اللؤلؤة، الدوحة')}">
       <label for="f-guests">${L('Guests (approx.)', 'عدد الضيوف (تقريباً)')}</label><input id="f-guests" name="guests" type="number" min="1" inputmode="numeric">
       <label for="f-notes">${L('Theme, custom drink ideas &amp; notes', 'الثيم وأفكار المشروبات والملاحظات')}</label><textarea id="f-notes" name="notes" rows="3" placeholder="${T('Colours, names for stickers, drink ideas, surprise details…', 'الألوان، الأسماء للملصقات، أفكار المشروبات، تفاصيل المفاجأة…')}"></textarea>
-      <label class="chk" style="margin-top:16px"><input type="checkbox" id="f-ok" name="ok" required> <span>${L('I agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Cancellation &amp; Refund Policy</a>.', 'أوافق على <a href="terms.html" target="_blank">الشروط والأحكام</a> و<a href="refund.html" target="_blank">سياسة الإلغاء والاسترداد</a>.')}</span></label>
+      <p class="opt" style="margin-top:16px">${L('By sending an enquiry you agree to our <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and <a href="refund.html" target="_blank">Cancellation &amp; Refund Policy</a>.', 'بإرسال الاستفسار فإنك توافق على <a href="terms.html" target="_blank">الشروط والأحكام</a> و<a href="refund.html" target="_blank">سياسة الإلغاء والاسترداد</a>.')}</p>
       <p id="err" role="alert" style="color:#b3261e;font-size:14px;margin:8px 0 0"></p>
       <div class="row2" style="margin-top:14px"><button class="btn ghost" type="button" id="back">${L('Back', 'رجوع')}</button><button class="btn" type="submit">${L('Send enquiry', 'إرسال الاستفسار')}</button></div>
     </form>`;
@@ -218,7 +220,6 @@ document.addEventListener('click', e => {
   const dd = t.closest('[data-dec]'); if (dd) { const k = dd.dataset.dec; if (--cart.items[k] <= 0) delete cart.items[k]; save(); render(); return; }
   const st = t.closest('[data-step]'); if (st) { const k = st.dataset.step, n = k === 'cups' ? 5 : 1; cart[k] = Math.max(0, cart[k] + n * (+st.dataset.d)); save(); render(); return; }
   if (t.closest('#toCheckout')) {
-    if (!cart.barista) { const g = $('baristaSeg'); g.classList.add('need'); g.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     view = 'form'; render(); return;
   }
   if (t.closest('#back')) { view = 'cart'; render(); return; }
@@ -247,7 +248,7 @@ document.addEventListener('submit', e => {
   if (e.target.id !== 'co') return;
   e.preventDefault();
   const f = e.target;
-  if (!f.checkValidity()) { $('err').innerHTML = L('Please fill in all required fields and accept the Terms.', 'يرجى تعبئة جميع الحقول المطلوبة والموافقة على الشروط.'); f.reportValidity && f.reportValidity(); return; }
+  if (!f.elements.name.value.trim() || f.elements.phone.value.replace(/\D/g, '').length < 7) { $('err').innerHTML = L('Please enter your name and a valid mobile number.', 'يرجى إدخال اسمك ورقم جوال صحيح.'); (f.elements.name.value.trim() ? f.elements.phone : f.elements.name).focus(); return; }
   const v = Object.fromEntries(new FormData(f));
   const ref = 'RW-' + Date.now().toString(36).toUpperCase().slice(-6);
   const adds = ADDONS.filter(x => cart.addons.includes(x[0])).map(x => '  - ' + x[1] + ' (' + x[3] + ')');
@@ -256,9 +257,9 @@ document.addEventListener('submit', e => {
     pk.length ? 'Packages:' : '', ...pk.map(p => `  - ${p.en} (${p.cups} cups, ${HRS[p.hours][0]}) × ${cart.items[p.id]}`),
     pl.length ? 'Coffee plans:' : '', ...pl.map(p => `  - ${p.en} × ${cart.items[p.id]}`),
     cart.hours ? `Additional hours: ${cart.hours}` : '', cart.cups ? `Additional cups: ${cart.cups}` : '',
-    `Delivery: ${cart.area === 'in' ? 'Inside' : 'Outside'} Doha`, `Barista: ${cart.barista === 'Either' ? 'OK with both' : cart.barista}`,
+    `Delivery: ${cart.area === 'in' ? 'Inside' : 'Outside'} Doha`, `Barista: ${cart.barista === 'Any' ? 'Any available barista' : cart.barista}`,
     adds.length ? 'Add-ons:' : '', ...adds, ' ',
-    `Name: ${v.name}`, `Mobile: ${v.phone}`, `Email: ${v.email}`, `Date: ${v.date} at ${v.time}`, `Occasion: ${v.occasion}`, `Venue: ${v.venue}`,
+    `Name: ${v.name}`, `Mobile: ${v.phone}`, `Email: ${v.email || '-'}`, `Date: ${v.date || '-'}${v.time ? ' at ' + v.time : ''}`, `Occasion: ${v.occasion}`, `Venue: ${v.venue || '-'}`,
     `Guests: ${v.guests || '-'}`, `Notes: ${v.notes || '-'}`].filter(x => x !== '').join('\n');
   view = 'done';
   lastMsg = { ref, msg, first: v.name.trim().split(' ')[0] };

@@ -29,14 +29,55 @@ const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
 
   const head = document.querySelector('header.top');
   if (head) head.innerHTML = `<div class="wrap">
-    <a class="brand" href="${home || '#top'}" aria-label="RAWA home"><span class="logo" aria-hidden="true"></span></a>
-    <nav class="cats" aria-label="Categories">${CATS.map(([id, en, ar]) => `<a href="${home}#${id}" data-cat="${id}">${L(en, ar)}</a>`).join('')}</nav>
+    <div class="lead"><button class="iconbtn" id="menuBtn" type="button" aria-label="Menu / القائمة" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <a class="brand" href="${home || '#top'}" aria-label="RAWA home"><span class="logo" aria-hidden="true"></span></a></div>
     <div class="tools">
       <button class="iconbtn langbtn" id="langBtn" type="button" aria-label="Switch language / تغيير اللغة"></button>
       <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch light or dark mode"></button>
       ${home ? `<a class="btn cartbtn" href="index.html#shop">${L('Book now', 'احجز الآن')}</a>` : `<button class="btn cartbtn" id="openCart" type="button">${L('Cart', 'السلة')} <b id="cartCount">0</b></button>`}
     </div>
   </div>`;
+
+  /* side menu */
+  const side = document.createElement('aside');
+  side.id = 'side'; side.className = 'side'; side.setAttribute('aria-label', 'Menu'); side.setAttribute('aria-hidden', 'true');
+  side.innerHTML = `<div class="sidehead"><span class="logo" aria-hidden="true"></span><button class="iconbtn" id="sideClose" type="button" aria-label="Close">×</button></div>
+    <nav class="cats">${CATS.map(([id, en, ar], i) => `<a href="${home}#${id}" data-cat="${id}"><i>${String(i + 1).padStart(2, '0')}</i>${L(en, ar)}</a>`).join('')}</nav>
+    <div class="sidefoot"><a class="btn" href="${home}#shop" data-side-close>${L('View packages &amp; book', 'تصفّح الباقات واحجز')}</a>
+    <p><a href="terms.html">${L('Terms', 'الشروط')}</a> · <a href="privacy.html">${L('Privacy', 'الخصوصية')}</a> · <a href="refund.html">${L('Refunds', 'الاسترداد')}</a> · <a href="delivery.html">${L('Delivery', 'التوصيل')}</a></p>
+    <p class="hint">${L('Tip: swipe from the screen edge to open this menu.', 'تلميح: اسحب من حافة الشاشة لفتح هذه القائمة.')}</p></div>`;
+  const sscrim = document.createElement('div'); sscrim.className = 'sidescrim';
+  document.body.append(sscrim, side);
+  const mb = document.getElementById('menuBtn');
+  const openSide = () => { side.classList.add('on'); sscrim.classList.add('on'); side.setAttribute('aria-hidden', 'false'); if (mb) mb.setAttribute('aria-expanded', 'true'); };
+  const closeSide = () => { side.classList.remove('on'); sscrim.classList.remove('on'); side.setAttribute('aria-hidden', 'true'); side.style.transform = ''; if (mb) mb.setAttribute('aria-expanded', 'false'); };
+  if (mb) mb.addEventListener('click', openSide);
+  sscrim.addEventListener('click', closeSide);
+  side.addEventListener('click', e => { if (e.target.closest('a,#sideClose,[data-side-close]')) closeSide(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSide(); });
+  /* swipe: from the screen edge to open, towards the edge to close */
+  let sx = null, sy = null, mode = null;
+  const rtl = () => root.dir === 'rtl';
+  document.addEventListener('touchstart', e => {
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; mode = null;
+    if (side.classList.contains('on')) mode = 'close';
+    else if ((!rtl() && sx < 28) || (rtl() && sx > innerWidth - 28)) mode = 'open';
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!mode) return;
+    const t = e.touches[0], dx = (t.clientX - sx) * (rtl() ? -1 : 1);
+    if (Math.abs(t.clientY - sy) > Math.abs(t.clientX - sx) + 10) { mode = null; side.style.transform = ''; return; }
+    if (mode === 'close' && dx < 0) side.style.transform = `translateX(${rtl() ? -dx : dx}px)`;
+    if (mode === 'open' && dx > 40) { openSide(); mode = 'close'; sx = t.clientX; }
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (mode === 'close') {
+      const dx = (e.changedTouches[0].clientX - sx) * (rtl() ? -1 : 1);
+      side.style.transform = '';
+      if (dx < -70) closeSide();
+    }
+    mode = null;
+  });
 
   /* theme */
   const tb = document.getElementById('themeBtn');
@@ -109,8 +150,6 @@ const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
       if (!e.isIntersecting) return;
       const a = bar.querySelector(`[data-cat="${e.target.id}"]`); if (!a) return;
       bar.querySelectorAll('a').forEach(x => x.classList.toggle('on', x === a));
-      const br = bar.getBoundingClientRect(), ar = a.getBoundingClientRect();
-      bar.scrollBy({ left: (ar.left + ar.width / 2) - (br.left + br.width / 2), behavior: still ? 'auto' : 'smooth' });
     }), { rootMargin: '-45% 0px -50% 0px' });
     CATS.forEach(([id]) => { const s = document.getElementById(id); if (s) spy.observe(s); });
   }
