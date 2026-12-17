@@ -114,7 +114,7 @@ const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
         <li><a href="refund.html">${L('Cancellation &amp; Refund', 'الإلغاء والاسترداد')}</a></li><li><a href="delivery.html">${L('Delivery &amp; Service Policy', 'سياسة التوصيل والخدمة')}</a></li></ul></div>
       <div><h4>${L('Contact', 'تواصل')}</h4><ul><li><span data-k="phone"></span></li><li><a data-k="email"></a></li><li><span data-k="address"></span></li><li><span data-k="hours"></span></li></ul></div>
     </div>
-    <div class="legal"><span>© ${new Date().getFullYear()} <span data-k="legalName"></span>. ${L('All rights reserved.', 'جميع الحقوق محفوظة.')}</span><span>${L('CR No.', 'سجل تجاري رقم')} <span data-k="cr"></span></span></div>
+    <div class="legal"><span>© ${new Date().getFullYear()} <span data-k="legalName"></span>. ${L('All rights reserved.', 'جميع الحقوق محفوظة.')}</span></div>
   </div>`;
 
   /* WhatsApp button */
