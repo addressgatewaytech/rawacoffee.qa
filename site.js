@@ -31,6 +31,7 @@ const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
   if (head) head.innerHTML = `<div class="wrap">
     <div class="lead"><button class="iconbtn" id="menuBtn" type="button" aria-label="Menu / القائمة" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     <a class="brand" href="${home || '#top'}" aria-label="RAWA home"><span class="logo" aria-hidden="true"></span></a></div>
+    <nav class="dnav" aria-label="Sections">${CATS.map(([id, en, ar]) => `<a href="${home}#${id}" data-cat="${id}">${L(en, ar)}</a>`).join('')}</nav>
     <div class="tools">
       <button class="iconbtn langbtn" id="langBtn" type="button" aria-label="Switch language / تغيير اللغة"></button>
       <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch light or dark mode"></button>
@@ -144,12 +145,11 @@ const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
   }
 
   /* highlight the current category */
-  const bar = document.querySelector('.cats');
-  if (bar && !home && 'IntersectionObserver' in window) {
+  const links = document.querySelectorAll('a[data-cat]');
+  if (links.length && !home && 'IntersectionObserver' in window) {
     const spy = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
-      const a = bar.querySelector(`[data-cat="${e.target.id}"]`); if (!a) return;
-      bar.querySelectorAll('a').forEach(x => x.classList.toggle('on', x === a));
+      links.forEach(x => x.classList.toggle('on', x.dataset.cat === e.target.id));
     }), { rootMargin: '-45% 0px -50% 0px' });
     CATS.forEach(([id]) => { const s = document.getElementById(id); if (s) spy.observe(s); });
   }

@@ -35,6 +35,18 @@ html[lang=ar] .langbtn{font:700 14px Lato,sans-serif}
 .cartbtn{min-height:44px;padding:0 16px;font-size:14px}
 .cartbtn b{background:var(--gold);color:#fff;border-radius:99px;padding:0 7px;font-size:12px}
 @media(max-width:420px){.tools{gap:6px}.cartbtn{padding:0 12px}}
+/* desktop: every section link in the header */
+.dnav{display:none}
+@media(min-width:1024px){
+ #menuBtn{display:none}
+ header.top .wrap{flex-wrap:wrap;row-gap:0}
+ .dnav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;order:3;width:100%;padding:0 0 10px;border-top:1px solid var(--line);padding-top:8px}
+ .dnav a{color:var(--ink);text-decoration:none;font-size:14.5px;padding:7px 13px;border-radius:99px;white-space:nowrap}
+ .dnav a:hover{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+ .dnav a.on{background:var(--brand);color:var(--bg)}
+ html{scroll-padding-top:128px}
+}
+
 
 /* side menu */
 .sidescrim{position:fixed;inset:0;background:rgba(20,8,2,.5);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
